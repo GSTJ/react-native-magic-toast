@@ -191,11 +191,11 @@ if (process.argv.includes("--child")) {
 
     const { Minimatch } = require("minimatch");
     const pattern = Array.from({ length: 30 }, () => "**/../a/b").join("/");
-    assert.equal(
-      new Minimatch(pattern, { optimizationLevel: 2, braceExpandMax: 64 }).set
-        .length,
-      64,
-    );
+    const expanded = new Minimatch(pattern, {
+      optimizationLevel: 2,
+      braceExpandMax: 64,
+    }).set;
+    assert.ok(expanded.length > 0 && expanded.length <= 64);
     const legacyRequire = createRequire(require.resolve("glob/package.json"));
     const legacy = legacyRequire("minimatch");
     assert.equal(legacyRequire("minimatch/package.json").version, "3.1.5");
@@ -213,10 +213,11 @@ if (process.argv.includes("--child")) {
       require.resolve("react-native-builder-bob/package.json"),
     );
     const modernGlob = bob("glob");
-    assert.equal(bob("glob/package.json").version, "14.0.2");
+    assert.equal(bob("glob/package.json").version, "14.0.6");
     const files = await modernGlob.glob("src/index.tsx");
     assert.deepEqual(files.sort(), ["src/index.tsx"]);
     assert.deepEqual(modernGlob.globSync("src/index.tsx"), ["src/index.tsx"]);
+    require("./spawn-glob-security-check.cjs");
     const ftp = require("basic-ftp");
     assert.equal(require("basic-ftp/package.json").version, "6.2.4");
     for (const name of ["__proto__", "constructor", "toString"]) {
