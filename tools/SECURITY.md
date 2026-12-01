@@ -18,7 +18,9 @@ configuration keep the existing breaking-change controls.
   Zod 4 changes error formatting and stops parsing oversized constrained
   collections before visiting their elements. Tooling that reads Zod 3 error
   internals must migrate to Zod 4's issue API. No library public type uses Zod.
-- Modern glob moves from 13.0.6 to 14.0.2 for GHSA-3g3m-2fjr-6pw4.
+- Modern glob uses 14.0.6 for GHSA-3g3m-2fjr-6pw4 and
+  GHSA-qxr8-q827-836c. Ignore patterns now share the expansion bound;
+  ordinary ignore matching and async/sync calls remain covered.
   Modern minimatch moves from 10.2.5 to 11.0.1 for
   GHSA-g3hv-75wg-m249. Their named exports and glob's async/sync operations
   remain in use. Pattern optimization now stops expanding at its configured
@@ -31,6 +33,14 @@ configuration keep the existing breaking-change controls.
   an inherited setter. Own enumerable properties, symbols, nested objects and
   array merging retain their behavior. CommonJS, UMD and source entry points
   receive the same patch. Remove it once a published fix passes these checks.
+
+## cross-spawn 7.1.0
+
+The scoped override fixes GHSA-ghv9-86vm-4v8m in development tooling.
+The check runs a host argument roundtrip and loads the installed Windows
+parser with command resolution stubbed, covering batch quotes, trailing
+spaces and dots, percent expansion, delayed-expansion flags and newline
+rejection. Actual cmd.exe execution still needs a Windows host.
 
 ## node-forge 1.4.3
 
