@@ -30,7 +30,7 @@ if (process.argv.includes("--child")) {
 
     // Upstream 1.4.3 regression vectors, bounded by the parent timeout.
     const forge = require("node-forge");
-    assert.equal(require("node-forge/package.json").version, "1.4.3");
+    assert.equal(require("node-forge/package.json").version, "1.4.4");
     const identity = Buffer.concat([Buffer.from([1]), Buffer.alloc(31)]);
     const signature = Buffer.concat([identity, Buffer.alloc(32)]);
     for (const message of ["", "hello", "admin=true"]) {
@@ -59,6 +59,44 @@ if (process.argv.includes("--child")) {
       }),
       true,
     );
+    const rsa = forge.pki.rsa.generateKeyPair({ bits: 1024 });
+    const invalidVersion = forge.pki.privateKeyToAsn1(rsa.privateKey);
+    invalidVersion.value[0].value = "\u0001";
+    assert.throws(
+      () => forge.pki.privateKeyFromAsn1(invalidVersion),
+      /Only two-prime/,
+    );
+    const extraPrimes = forge.pki.privateKeyToAsn1(rsa.privateKey);
+    extraPrimes.value.push(forge.asn1.create(0, 16, true, []));
+    assert.throws(
+      () => forge.pki.privateKeyFromAsn1(extraPrimes),
+      /Only two-prime/,
+    );
+    const inputMap = {
+      version: 3,
+      file: "input.js",
+      names: [],
+      sources: ["private.js"],
+      sourcesContent: ["// private source\nconst value = 1;"],
+      mappings: "AAAA",
+    };
+    await Promise.all(
+      [false, true].map(async (includeSources) => {
+        const result = await require("terser").minify(
+          "const value = 1; console.log(value)",
+          {
+            sourceMap: { content: inputMap, includeSources },
+          },
+        );
+        const map = JSON.parse(result.map);
+        assert.equal(Boolean(map.sourcesContent), includeSources);
+        assert.ok(result.code.includes("console.log"));
+      }),
+    );
+    console.log(
+      "PASS RSA version/extra-prime rejection and Terser source-content opt-out",
+    );
+
     const certificates = require("@expo/code-signing-certificates");
     const keyPair = certificates.generateKeyPair();
     const certificate = certificates.generateSelfSignedCodeSigningCertificate({
@@ -189,13 +227,73 @@ if (process.argv.includes("--child")) {
       "PASS Zod collection bounds, async checks and real Expo plugin/MCP schemas",
     );
 
-    const { Minimatch } = require("minimatch");
+    await Promise.all(
+      ["react-native", "@expo/cli"].map(async (parent) => {
+        const consumer = createRequire(
+          require.resolve(`${parent}/package.json`),
+        );
+        const WebSocket = consumer("ws");
+        const wss = new WebSocket.Server({ host: "127.0.0.1", port: 0 });
+        await new Promise((resolve) => {
+          wss.once("listening", resolve);
+        });
+        const connected = new Promise((resolve) => {
+          wss.once("connection", resolve);
+        });
+        const client = new WebSocket(`ws://127.0.0.1:${wss.address().port}`);
+        const peer = await connected;
+        await new Promise((resolve) => {
+          client.once("open", resolve);
+        });
+        try {
+          const received = new Promise((resolve) => {
+            client.once("message", resolve);
+          });
+          peer.send("ordinary traffic");
+          const message = await received;
+          assert.equal(message.toString(), "ordinary traffic");
+          assert.equal(peer._maxPendingAutoPongs, 60);
+          for (let i = 0; i < 61; i++)
+            peer._receiver.emit("ping", Buffer.alloc(125));
+          assert.notEqual(peer.readyState, WebSocket.OPEN);
+          assert.equal(peer._pendingAutoPongs, 60);
+        } finally {
+          peer.terminate();
+          client.terminate();
+          await new Promise((resolve) => {
+            wss.close(resolve);
+          });
+        }
+        console.log(`PASS ${parent} ws traffic and bounded pending pongs`);
+      }),
+    );
+
+    const { Minimatch, minimatch } = require("minimatch");
+    const ownProtoOptions = JSON.parse('{"__proto__":{"nocase":true}}');
+    const ownProtoPattern = "own-proto-key";
+    assert.equal(
+      new Minimatch(ownProtoPattern, ownProtoOptions).match("OWN-PROTO-KEY"),
+      false,
+    );
+    assert.equal(
+      minimatch("OWN-PROTO-KEY", ownProtoPattern, ownProtoOptions),
+      false,
+    );
+    assert.equal(minimatch("OWN-PROTO-KEY", ownProtoPattern), false);
+    console.log(
+      "PASS minimatch own __proto__ options cannot poison cached case sensitivity",
+    );
+    const wildcard = new Minimatch(
+      Array.from({ length: 16000 }, () => "*").join("/"),
+    );
+    assert.ok(wildcard.set.length > 0);
     const pattern = Array.from({ length: 30 }, () => "**/../a/b").join("/");
-    const expanded = new Minimatch(pattern, {
-      optimizationLevel: 2,
-      braceExpandMax: 64,
-    }).set;
-    assert.ok(expanded.length > 0 && expanded.length <= 64);
+    assert.throws(
+      () =>
+        new Minimatch(pattern, { optimizationLevel: 2, braceExpandMax: 64 }),
+      /too many patterns/,
+    );
+    assert.equal(new Minimatch("**/*.tsx").match("src/index.tsx"), true);
     const legacyRequire = createRequire(require.resolve("glob/package.json"));
     const legacy = legacyRequire("minimatch");
     assert.equal(legacyRequire("minimatch/package.json").version, "3.1.5");
