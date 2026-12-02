@@ -1,0 +1,10 @@
+$ bob build
+ℹ [commonjs] Cleaning up previous build at lib/commonjs
+ℹ [typescript] Cleaning up previous build at lib/typescript
+ℹ [module] Cleaning up previous build at lib/module
+ℹ [typescript] Generating type definitions with tsc
+ℹ [commonjs] Compiling 14 files in src with babel
+ℹ [module] Compiling 14 files in src with babel
+✔ [module] Wrote files to lib/module
+✔ [commonjs] Wrote files to lib/commonjs
+✔ [typescript] Wrote definition files to lib/typescript

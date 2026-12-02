@@ -1,0 +1,14 @@
+Expo Autolinking module resolution enabled
+Starting Metro Bundler
+
+Web example/index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Web Bundled 225ms example/index.ts (716 modules)
+
+› web bundles (1):
+_expo/static/js/web/index-5b34b88e18a5a825a0f69958449ab483.js (1.5MB)
+
+› Files (2):
+index.html (1.2KB)
+metadata.json (49B)
+
+Exported: ../../web-proof

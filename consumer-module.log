@@ -1,0 +1,12 @@
+PASS ../consumer/module.test.tsx (7.592 s)
+  public API
+    ✓ exports exactly the documented surface (3 ms)
+    ✓ exposes the three toast functions (4 ms)
+    ✓ exposes the toast building blocks
+    ✓ renders the README's custom toast through the exported pieces (171 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       4 passed, 4 total
+Snapshots:   0 total
+Time:        7.794 s
+Ran all test suites.

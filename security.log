@@ -1,0 +1,17 @@
+$ node tools/image-size-security-check.cjs && node tools/dependency-security-check.cjs --audit
+PASS ICNS zero-length entry
+PASS JXL zero-length box
+PASS HEIF zero-length box
+PASS deepmerge target/source/nested prototype poisoning and ordinary merges
+PASS RSA version/extra-prime rejection and Terser source-content opt-out
+PASS node-forge forged signatures, valid signing, TLS crash inputs and bounded HTTP trimming
+PASS Zod collection bounds, async checks and real Expo plugin/MCP schemas
+PASS react-native ws traffic and bounded pending pongs
+PASS @expo/cli ws traffic and bounded pending pongs
+PASS minimatch own __proto__ options cannot poison cached case sensitivity
+PASS modern minimatch expansion limit; legacy v3 has no vulnerable optimization phase
+PASS glob ignore expansion bound and ordinary ignore matching
+PASS cross-spawn host argument roundtrip and Windows parser injection regressions (simulated platform)
+PASS basic-ftp inherited MLSD facts do not crash directory listings
+PASS glob async/sync and basic-ftp Client/listing compatibility
+PASS audit: only exact tested patch/nonaffected legacy findings remain

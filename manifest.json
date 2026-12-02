@@ -1,0 +1,5 @@
+{
+  "pnpm-workspace.yaml": "e03f564d9d0c39b63fcaddd839dddf4dd1b7998f70cc0dc621ec933b8757b1ac",
+  "pnpm-lock.yaml": "d8491fba9973a727cd18aa2f29059b0c4223ec8f05cd0de1cf0e3e52a337f7f3",
+  "tools/dependency-security-check.cjs": "a8448977b4d1c1003c4286e24c5d5507cef22ec8504cdfeb376a57ec249c9acc"
+}
