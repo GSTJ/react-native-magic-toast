@@ -58,9 +58,7 @@ jobs:
   release:
     needs: [checkup, plan]
     if: needs.plan.outputs.release == 'true'
-    # TODO before merge: GSTJ/magic#55 head. Bump to the SHA of the magic
-    # release that ships it (v2.1.0) once that PR lands.
-    uses: GSTJ/magic/.github/workflows/release.yml@b294d65311f0f1345e8972c3d602f7fa794c4de3 # GSTJ/magic#55
+    uses: GSTJ/magic/.github/workflows/release.yml@47d31f1960f4e1244f023a767230f676bd19b6dc # v2.1.0
     # npm trusted publishing: no NPM_TOKEN. npm checks the OIDC token against
     # the trusted publisher registered for react-native-magic-toast on
     # npmjs.com, which names this repo and THIS file, `release.yml`. The
