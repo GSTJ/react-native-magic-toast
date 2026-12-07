@@ -58,13 +58,18 @@ jobs:
   release:
     needs: [checkup, plan]
     if: needs.plan.outputs.release == 'true'
-    uses: GSTJ/magic/.github/workflows/release.yml@4c640f094849d988c7380e1512f87c46a5408515 # v1.12.3
+    uses: GSTJ/magic/.github/workflows/release.yml@47d31f1960f4e1244f023a767230f676bd19b6dc # v2.1.0
+    # npm trusted publishing: no NPM_TOKEN. npm checks the OIDC token against
+    # the trusted publisher registered for react-native-magic-toast on
+    # npmjs.com, which names this repo and THIS file, `release.yml`. The
+    # reusable workflow's own filename is not what npm sees, so renaming this
+    # file breaks publishing until the trusted publisher is updated to match.
+    # `id-token: write` is what lets the run mint that OIDC token at all.
     permissions:
       contents: write
       id-token: write
       pull-requests: write
     secrets:
-      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
       # release-it commits the version bump and CHANGELOG.md and pushes both to
       # master. The ruleset requires a pull request there and bypasses only for
       # the admin role, which GITHUB_TOKEN does not hold. A GitHub Actions
