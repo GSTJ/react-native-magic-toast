@@ -294,7 +294,11 @@ if (process.argv.includes("--child")) {
       /too many patterns/,
     );
     assert.equal(new Minimatch("**/*.tsx").match("src/index.tsx"), true);
-    const legacyRequire = createRequire(require.resolve("glob/package.json"));
+    // test-exclude is the remaining minimatch 3 consumer. glob 7 now resolves to
+    // the adapter in tools/vendor/glob, which uses glob 14's matcher.
+    const legacyRequire = createRequire(
+      require.resolve("test-exclude/package.json"),
+    );
     const legacy = legacyRequire("minimatch");
     assert.equal(legacyRequire("minimatch/package.json").version, "3.1.5");
     assert.equal(legacy.Minimatch.prototype.firstPhasePreProcess, undefined);
