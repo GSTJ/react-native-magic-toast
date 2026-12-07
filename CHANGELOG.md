@@ -9,6 +9,25 @@ the commits in each range actually say, which for 0.2.2 and 0.3.1 includes
 breaking changes that never made it into the published release bodies. The tags
 themselves were left alone.
 
+## [1.2.5](https://github.com/GSTJ/react-native-magic-toast/compare/v1.2.4...v1.2.5) (2026-12-07)
+
+### Security
+
+* **security:** patch basic-ftp directory listing crash ([#40](https://github.com/GSTJ/react-native-magic-toast/issues/40)) ([efbe18e](https://github.com/GSTJ/react-native-magic-toast/commit/efbe18e1c1e9cf944741912b59b511b95f04f84e))
+* **security:** patch cross-spawn and glob 7 advisories ([#45](https://github.com/GSTJ/react-native-magic-toast/issues/45)) ([db4c1a2](https://github.com/GSTJ/react-native-magic-toast/commit/db4c1a2f1d1f26d2abb36e943e0510578513e211))
+* **security:** patch minimatch, ws, forge and terser ([#43](https://github.com/GSTJ/react-native-magic-toast/issues/43)) ([0eba0f9](https://github.com/GSTJ/react-native-magic-toast/commit/0eba0f9beb57ff30c9f600d6fe1e4067d10cb641))
+
+### Chores
+
+* **deps:** finish development tooling security fixes ([a12326d](https://github.com/GSTJ/react-native-magic-toast/commit/a12326ddd4d2f794e36f8136490f1bf217edb763))
+* **deps:** fix cross-spawn and glob tooling advisories ([#42](https://github.com/GSTJ/react-native-magic-toast/issues/42)) ([328e19b](https://github.com/GSTJ/react-native-magic-toast/commit/328e19b2d65f7861107e415b65ade9828ec5587f))
+* **deps:** patch development security tooling ([0e998eb](https://github.com/GSTJ/react-native-magic-toast/commit/0e998eb4ceb2b1b42945e4a97e99d273c54bcb4f))
+* **deps:** patch Expo node-forge security advisories ([#39](https://github.com/GSTJ/react-native-magic-toast/issues/39)) ([ae9bc28](https://github.com/GSTJ/react-native-magic-toast/commit/ae9bc2849254ebeff2602287f80a2484476347fb))
+
+### Documentation
+
+* link the author's apps at the end of the README ([#36](https://github.com/GSTJ/react-native-magic-toast/issues/36)) ([168dcac](https://github.com/GSTJ/react-native-magic-toast/commit/168dcac3981705061dd36e7658cc13ff3114c3d5))
+
 ## [1.2.4](https://github.com/GSTJ/react-native-magic-toast/compare/v1.2.3...v1.2.4) (2026-10-14)
 
 ### Bug Fixes
