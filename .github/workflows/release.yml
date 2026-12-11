@@ -28,7 +28,7 @@ jobs:
   # runs that workflow, so this is where a push to master gets checked, and the
   # release below cannot start until it passes.
   checkup:
-    uses: GSTJ/magic/.github/workflows/ci.yml@4c640f094849d988c7380e1512f87c46a5408515 # v1.12.3
+    uses: GSTJ/magic/.github/workflows/ci.yml@97bd6919ac870d8426cb41db58237922b64b66c4 # v2.2.0
     with:
       build-command: pnpm run build
       test-command: pnpm test
@@ -49,7 +49,7 @@ jobs:
           fetch-depth: 0
 
       - name: 🏗 Setup Node + pnpm
-        uses: GSTJ/magic/.github/actions/setup@4c640f094849d988c7380e1512f87c46a5408515 # v1.12.3
+        uses: GSTJ/magic/.github/actions/setup@97bd6919ac870d8426cb41db58237922b64b66c4 # v2.2.0
 
       - name: 🧾 Plan the release
         id: plan
@@ -58,7 +58,7 @@ jobs:
   release:
     needs: [checkup, plan]
     if: needs.plan.outputs.release == 'true'
-    uses: GSTJ/magic/.github/workflows/release.yml@47d31f1960f4e1244f023a767230f676bd19b6dc # v2.1.0
+    uses: GSTJ/magic/.github/workflows/release.yml@97bd6919ac870d8426cb41db58237922b64b66c4 # v2.2.0
     # npm trusted publishing: no NPM_TOKEN. npm checks the OIDC token against
     # the trusted publisher registered for react-native-magic-toast on
     # npmjs.com, which names this repo and THIS file, `release.yml`. The
