@@ -12,6 +12,8 @@ auditConfig:
 # to direct and transitive dependencies, including frozen-lockfile installs.
 minimumReleaseAge: 20160
 minimumReleaseAgeExclude:
+  - magic-oxlint-config@3.0.2
+  - magic-oxlint-plugin@1.2.6
   # Security fixes for Dependabot #240, #242 and #244-#246, plus npm audit.
   # Required transitive dependencies of the glob/minimatch security update.
   - "@isaacs/nonrecursive-glob-match@1.0.1"
