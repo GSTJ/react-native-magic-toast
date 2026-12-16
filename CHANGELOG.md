@@ -9,6 +9,16 @@ the commits in each range actually say, which for 0.2.2 and 0.3.1 includes
 breaking changes that never made it into the published release bodies. The tags
 themselves were left alone.
 
+## [1.2.6](https://github.com/GSTJ/react-native-magic-toast/compare/v1.2.5...v1.2.6) (2026-12-16)
+
+### Security
+
+* **security:** bound semver range parsing in tooling ([#47](https://github.com/GSTJ/react-native-magic-toast/issues/47)) ([9c2bc37](https://github.com/GSTJ/react-native-magic-toast/commit/9c2bc372bc900d2e529d4fbccd79a25e098504a5))
+
+### Chores
+
+* update Magic lint dependencies ([#46](https://github.com/GSTJ/react-native-magic-toast/issues/46)) ([314e701](https://github.com/GSTJ/react-native-magic-toast/commit/314e7019f824f818dd068ac749917152376fc21c))
+
 ## [1.2.5](https://github.com/GSTJ/react-native-magic-toast/compare/v1.2.4...v1.2.5) (2026-12-07)
 
 ### Security
