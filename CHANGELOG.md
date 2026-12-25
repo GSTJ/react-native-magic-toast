@@ -9,6 +9,12 @@ the commits in each range actually say, which for 0.2.2 and 0.3.1 includes
 breaking changes that never made it into the published release bodies. The tags
 themselves were left alone.
 
+## [1.2.7](https://github.com/GSTJ/react-native-magic-toast/compare/v1.2.6...v1.2.7) (2026-12-25)
+
+### Security
+
+* **security:** update es-toolkit and parse5 in dev tools ([#48](https://github.com/GSTJ/react-native-magic-toast/issues/48)) ([f721e15](https://github.com/GSTJ/react-native-magic-toast/commit/f721e1565a24c889a7581419f2d9b17a18d21d35))
+
 ## [1.2.6](https://github.com/GSTJ/react-native-magic-toast/compare/v1.2.5...v1.2.6) (2026-12-16)
 
 ### Security
