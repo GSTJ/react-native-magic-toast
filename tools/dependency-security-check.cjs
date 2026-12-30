@@ -30,7 +30,7 @@ if (process.argv.includes("--child")) {
 
     // Upstream 1.4.3 regression vectors, bounded by the parent timeout.
     const forge = require("node-forge");
-    assert.equal(require("node-forge/package.json").version, "1.4.4");
+    assert.equal(require("node-forge/package.json").version, "1.5.0");
     const identity = Buffer.concat([Buffer.from([1]), Buffer.alloc(31)]);
     const signature = Buffer.concat([identity, Buffer.alloc(32)]);
     for (const message of ["", "hello", "admin=true"]) {
@@ -267,6 +267,15 @@ if (process.argv.includes("--child")) {
         console.log(`PASS ${parent} ws traffic and bounded pending pongs`);
       }),
     );
+
+    const fbjs = createRequire(require.resolve("fbjs/lib/UserAgentData"));
+    const UAParser = fbjs("ua-parser-js");
+    const { browser } = new UAParser(
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Firefox/131.0",
+    ).getResult();
+    assert.equal(browser.name, "Firefox");
+    assert.equal(browser.major, "131");
+    console.log("PASS fbjs can read browser names and versions");
 
     const { Minimatch, minimatch } = require("minimatch");
     const ownProtoOptions = JSON.parse('{"__proto__":{"nocase":true}}');

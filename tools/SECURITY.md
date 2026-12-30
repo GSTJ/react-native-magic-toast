@@ -21,7 +21,7 @@ configuration keep the existing breaking-change controls.
 - Modern glob uses 14.0.6 for GHSA-3g3m-2fjr-6pw4 and
   GHSA-qxr8-q827-836c. Ignore patterns now share the expansion bound;
   ordinary ignore matching and async/sync calls remain covered.
-  Modern minimatch moves from 10.2.5 to 11.0.1 for
+  Modern minimatch uses 11.0.25 for GHSA-p9q2-3w37-w9wr and
   GHSA-g3hv-75wg-m249. Their named exports and glob's async/sync operations
   remain in use. Pattern optimization now stops expanding at its configured
   limit and skips pairwise deduplication for large sets. Legacy glob 7 and
@@ -42,18 +42,15 @@ parser with command resolution stubbed, covering batch quotes, trailing
 spaces and dots, percent expansion, delayed-expansion flags and newline
 rejection. Actual cmd.exe execution still needs a Windows host.
 
-## node-forge 1.4.3
+## Expo and the example app
 
-Expo certificate tooling uses the scoped override for node-forge below 1.4.3.
-The exact 1.4.3 quarantine exception admits the security fix without exempting
-future releases. The upstream changes reject small-order Ed25519 keys, reject
-unsupported TLS compression through the error callback, guard handshakes after
-session closure and replace quadratic HTTP whitespace trimming with a loop.
-The dependency check exercises those inputs and a valid signature under its
-existing subprocess timeout. These changes affect development tooling only.
+Expo's certificate tooling uses node-forge 1.5.0 for Dependabot alerts
+#257 through #264. The dependency check generates a certificate, validates it
+and signs a buffer with Expo's installed package.
 
-Upstream regression vectors and fixes:
-https://github.com/digitalbazaar/forge/compare/v1.4.1...v1.4.3
+The web example pulls in ua-parser-js through react-native-web and fbjs.
+The override keeps fbjs on the 1.x API and raises the minimum to 1.0.42 for
+GHSA-xmcr-vgrj-vxj8.
 
 ## Audit gate
 
@@ -71,12 +68,11 @@ fails on every advisory except these exact, tested cases:
   and constructs the attack pattern under the timeout. Modern minimatch uses
   the published fix and a bounded expansion regression.
 
-No new audit ignores are added to pnpm-workspace.yaml. Raw `pnpm audit` still
-reports these two version-based findings. The existing image-size advisory
-exceptions retain their parser timeout controls.
+The two image-size advisory exceptions in pnpm-workspace.yaml retain their
+parser timeout controls.
 
 The 14-day quarantine remains enabled. Only exact security update versions
-and the two required glob/minimatch transitive versions receive exceptions.
+and their required transitive versions receive exceptions.
 
 Upstream references:
 
