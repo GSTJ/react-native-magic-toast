@@ -16,17 +16,18 @@ minimumReleaseAgeExclude:
   - magic-oxlint-plugin@1.2.6
   # Security fixes for Dependabot #240, #242 and #244-#246, plus npm audit.
   # Required transitive dependencies of the glob/minimatch security update.
-  - "@isaacs/nonrecursive-glob-match@1.0.1"
+  - "@isaacs/nonrecursive-glob-match@1.1.13"
+  - brace-expansion@5.1.6
   - path-scurry@3.0.0
   - basic-ftp@6.2.4
   - zod@4.6.6
   - glob@14.0.6
   - cross-spawn@7.1.2
-  - minimatch@11.0.10
+  - minimatch@11.0.25
   - fast-uri@3.1.9
   - undici@7.30.1
   - ip-address@10.7.4
-  - node-forge@1.4.4
+  - node-forge@1.5.0
   - ws@7.5.14
   - ws@8.23.0
   - terser@5.51.3
@@ -90,9 +91,10 @@ overrides:
   # GHSA-ghv9-86vm-4v8m and GHSA-w3gc-668g-rf8f: Windows batch argument
   # injection. 7.1.2 also fixes a Windows regression from 7.1.1.
   "cross-spawn@>=7 <7.1.2": "7.1.2"
-  "minimatch@>=9 <11.0.10": "11.0.10"
-  # npm audit: Expo certificate tooling.
-  "node-forge@<1.4.4": "1.4.4"
+  "minimatch@>=9 <11.0.25": "11.0.25"
+  # Expo certificate tooling and the example app via react-native-web.
+  "node-forge@<1.5.0": "1.5.0"
+  "ua-parser-js@>=1 <1.0.42": "1.0.42"
   # Dependabot: source-map-js <1.2.2, compression <1.8.2, tinypool <2.1.2 (dev-only tooling).
   source-map-js@<1.2.2: ^1.2.2
   compression@<1.8.2: ^1.8.2
